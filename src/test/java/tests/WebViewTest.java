@@ -22,8 +22,11 @@ public class WebViewTest extends BaseAndroidTest {
         driver.findElement(goBtnLocator).click();
 
         String webViewContextName = getFirstWebViewContext();
-        //TODO: switch to web view
-        //TODO: assert that appium logo is displayed
+        //switch to web view
+        driver.context(webViewContextName);
+
+        //assert that appium logo is displayed
+        Assert.assertFalse(driver.findElements(appiumLogoLocator).isEmpty(), "Appium logo is not displayed");
     }
 
     private String getFirstWebViewContext() {
