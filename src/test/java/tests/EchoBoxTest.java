@@ -1,6 +1,7 @@
 package tests;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -18,9 +19,18 @@ public class EchoBoxTest extends BaseAndroidTest {
         waitAndClick(echoBoxLocator);
         Assert.assertFalse(driver.findElements(messageInputLocator).isEmpty(), "'Echo Screen' screen isn't opened");
 
-        //TODO: Tap on "Say something new"
-        //TODO: Input "Appium"
-        //TODO: Tap "Save"
-        //TODO: assert that savedMessage element text equals "Appium"
+        //Tap on "Say something new"
+        WebElement messageInputElement = driver.findElement(messageInputLocator);
+        messageInputElement.click();
+
+        //Input "Appium"
+        messageInputElement.sendKeys(APPIUM);
+
+        //Tap "Save"
+        driver.findElement(saveBtnLocator).click();
+
+        //assert that savedMessage element text equals "Appium"
+        String savedMessage = driver.findElement(savedMessageLocator).getText();
+        Assert.assertEquals(savedMessage, APPIUM);
     }
 }
