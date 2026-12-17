@@ -31,6 +31,6 @@ public class EchoBoxTest extends BaseAndroidTest {
 
         //assert that savedMessage element text equals "Appium"
         String savedMessage = driver.findElement(savedMessageLocator).getText();
-        Assert.assertEquals(savedMessage, APPIUM);
+        Assert.assertEquals(savedMessage, APPIUM, "The saved message does not contain the target");
     }
 }

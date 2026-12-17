@@ -44,7 +44,7 @@ public class LoginTest extends BaseAndroidTest {
         String fullText = driver.findElement(loginAsTxtLocator).getText();
 
         //assert that the full text contains the username
-        Assert.assertTrue(fullText.contains(USERNAME));
+        Assert.assertTrue(fullText.contains(USERNAME), "The text does not contain the username");
 
     }
 

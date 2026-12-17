@@ -1,5 +1,7 @@
 package tests;
 
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -14,10 +16,17 @@ public class KeyboardTest extends BaseAndroidTest {
         waitAndClick(echoBoxLocator);
         Assert.assertFalse(driver.findElements(messageInputLocator).isEmpty(), "'Echo Screen' screen isn't opened");
 
-        //TODO: Tap on "Say something new"
-        //TODO: assert keyboard is shown
-        //TODO: hide keyboard
-        //TODO: assert keyboard is hidden
+        //Tap on "Say something new"
+        driver.findElement(messageInputLocator).click();
+
+        //assert keyboard is shown
+        Assert.assertTrue(driver.isKeyboardShown(), "Keyboard is hidden");
+
+        //hide keyboard
+        driver.hideKeyboard();
+
+        //assert keyboard is hidden
+        Assert.assertFalse(driver.isKeyboardShown(), "Keyboard is shown");
     }
 
     @Test
@@ -25,9 +34,16 @@ public class KeyboardTest extends BaseAndroidTest {
         waitAndClick(echoBoxLocator);
         Assert.assertFalse(driver.findElements(messageInputLocator).isEmpty(), "'Echo Screen' screen isn't opened");
 
-        //TODO: Tap on "Say something new"
-        //TODO: assert keyboard is shown
-        //TODO: press enter
-        //TODO: assert keyboard is hidden
+        //Tap on "Say something new"
+        driver.findElement(messageInputLocator).click();
+
+        //assert keyboard is shown
+        Assert.assertTrue(driver.isKeyboardShown(), "Keyboard is hidden");
+
+        //press enter
+        driver.pressKey(new KeyEvent(AndroidKey.ENTER));
+
+        //assert keyboard is hidden
+        Assert.assertFalse(driver.isKeyboardShown(), "Keyboard is shown");
     }
 }
